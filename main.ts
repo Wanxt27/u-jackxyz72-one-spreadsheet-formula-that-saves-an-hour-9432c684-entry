@@ -4,26 +4,26 @@
 // Gate: UTF-8, 1-1000 characters.
 import { mkdirSync, writeFileSync } from 'node:fs';
 
-const text = `Harvest Every Email From Messy Notes — One Cell (Google Sheets)
+const text = `Harvest Every Email From Messy Notes (Google Sheets)
 
-Paste in B2; notes live in A2:A500:
+Paste in B2; notes in A2:A500:
 =TEXTJOIN(", ",TRUE,UNIQUE(ARRAYFORMULA(LOWER(IFERROR(REGEXEXTRACT(A2:A500,"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}"),"")))))
 
 Example
 A2  Call Ana <ana@shop.co> re: refund
 A3  no email — try her phone
-A4  BOB@x.io (new address)
+A4  BOB@x.io (new)
 A5  ana@shop.co again
 B2 returns: ana@shop.co, bob@x.io
 
-When: 500 CRM notes hide the addresses you need — this builds the clean, deduped, paste-ready mailing list in seconds instead of an hour of copying each one by hand.
+When: 500 CRM notes hide the addresses you need — get the clean, deduped, paste-ready mailing list in seconds, not an hour of copying by hand.
 
 Error checklist
-• Range: notes past row 500 are missed — extend the A500 end; blank and no-email rows are skipped safely (IFERROR turns them blank, TEXTJOIN ignores blanks).
-• One address per cell: only the first email in a note is taken, so split any note that holds two.
-• Duplicates: removed case-insensitively (LOWER runs before UNIQUE), first-seen order kept — A5's repeat and A4's capitals collapse as shown.
-• Broken addresses: an email split by a space or line break won't match; a trailing period after the address is excluded.
-• Sheets only: older Excel has no REGEXEXTRACT, so don't paste it there expecting it to work.
+• Range: notes past row 500 are missed — extend A500. Blank/no-email rows skip safely (IFERROR blanks them, TEXTJOIN ignores blanks).
+• One per cell: only a note's first email is taken; split notes holding two.
+• Duplicates: removed case-insensitively (LOWER before UNIQUE), first-seen order kept — see A5, A4.
+• Broken addresses: one split by a space or line break won't match; a trailing period is excluded.
+• Sheets only: older Excel has no REGEXEXTRACT.
 `;
 
 const chars = [...text].length;
